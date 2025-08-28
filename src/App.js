@@ -1,8 +1,9 @@
-import { Routes, Route, NavLink } from 'react-router-dom';
+import { Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import './App.css';
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import Article from './pages/Article';
 
 function App() {
   return (
@@ -26,6 +27,13 @@ function App() {
 
           <Route path='/contact' element={<Contact />}>
           </Route>
+
+           <Route path='/article/:id' element={<Article />}>
+          </Route>
+
+           {/* default redirect to home page */}
+          <Route path="*" element={<Navigate to="/" />} />
+          
         </Routes>
     </div>
   );

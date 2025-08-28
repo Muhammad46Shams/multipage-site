@@ -1,16 +1,27 @@
+import { Link } from "react-router-dom";
+import { useFetch } from "../hooks/useFetch"
+
+// styles
+import './Home.css';
 
 export default function Home() {
+
+  const {data: articles, isPending, error } = useFetch('http://localhost:3000/articles');
+
   return (
-    <div>
-       <h2>Home</h2> 
-       <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi, ullam eos dignissimos aperiam rerum qui suscipit cum nobis, 
-            totam ea tenetur perferendis praesentium corporis possimus ducimus et minima voluptatum. Numquam mollitia culpa consectetur unde illum est 
-            aut dicta eligendi vero molestias impedit sint, maiores saepe voluptas necessitatibus excepturi ducimus repudiandae, non quidem nobis veritatis!
-            Libero neque, cumque illo est corrupti eaque recusandae ipsum, ut debitis vitae molestias deleniti voluptates distinctio sapiente autem. Tempore 
-            aperiam minima sit atque, tempora doloribus blanditiis id ipsum. Distinctio quos nisi, totam sunt ex voluptatum? Neque alias laborum ipsum doloremque 
-            fuga earum in autem. Hic alias omnis facilis facere eum assumenda deleniti
-        </p>
+    <div className="home">
+       <h2>Articles</h2>
+       {isPending && <div>Loading.....</div>} 
+       {error && <div>Error</div>} 
+       {articles && articles.map((article) => (
+          <div id={article.id} className="card"> 
+            <h3>{article.title}</h3>
+            <p>{article.author}</p>
+            <Link to={`/article/${article.id}`} >More....</Link>
+          </div>
+       ))}
+
+      
     </div>
   )
 }
